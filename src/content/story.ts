@@ -6,7 +6,7 @@ import type { StoryCard } from '@/types/content';
  */
 export const STORY_CARDS = [
   {
-    title: 'Copilot',
+    title: 'Copilot Experiences',
     text: "At Microsoft I build the shared shell of the Microsoft 365 Copilot app, a micro-frontend (MFE) platform. It lets separate teams ship their own features without breaking each other's.",
     target: 'copilot',
     cta: 'Read more',

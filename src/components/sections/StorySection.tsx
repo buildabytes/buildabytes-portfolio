@@ -59,17 +59,26 @@ export function StorySection() {
         The whole story
       </h2>
 
-      <Chapter id="copilot" when="2025 – now" title="Copilot">
+      <Chapter id="copilot" when="2025 – now" title="Copilot Experiences">
         <p>
           The Microsoft 365 Copilot app is built by many teams. Each one owns a feature, and each
           feature ships on its own schedule. That setup is called micro-frontends, or MFEs: small,
           separately built pieces of one app. My work is the part in the middle: the shell that
           hosts those pieces, and the rules for how they plug in.
         </p>
+        <h4 className="pt-2 text-[1.25rem] leading-[1.2] font-bold">The Copilot app shell</h4>
+        <p>
+          The shell is the thin frame around every feature: the navigation, the layout, and the one
+          place where a feature mounts. The page you&rsquo;re on decides which feature loads. The
+          shell is small on purpose. It holds no feature logic, so a team can change their feature
+          without touching it.
+        </p>
         <p>
           I wrote the architecture design for that shell and the contract every MFE follows. A
-          feature says up front what it needs, and the shell checks it before anything loads. If
-          something doesn&rsquo;t match, it fails safely.
+          feature says up front what it needs, such as sign-in, theme or navigation, and the shell
+          checks it before anything loads. Each feature gets only what it asked for, and loses that
+          access when it leaves the page. If something doesn&rsquo;t match, it fails safely: the
+          shell shows a fallback instead of a broken page.
         </p>
         <p>
           I brought the Health feature into the app, then worked with partner teams to bring in
