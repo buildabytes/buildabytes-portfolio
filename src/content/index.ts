@@ -1,5 +1,2 @@
-export { EXPERIENCE } from './experience';
-export { PROJECTS } from './projects';
-export { SKILLS } from './skills';
+export { STORY_CARDS } from './story';
 export { METRICS } from './metrics';
-export { STATS } from './stats';

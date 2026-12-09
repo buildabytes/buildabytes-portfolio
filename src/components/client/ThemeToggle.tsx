@@ -13,7 +13,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="text-ink leading-none transition-colors hover:text-acid"
+      className="text-ink hover:text-acid leading-none transition-colors"
     >
       {isDark ? (
         <Sun size={17} strokeWidth={1.7} aria-hidden="true" />

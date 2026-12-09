@@ -5,22 +5,19 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 
 export function ContactSection() {
   return (
-    <section
-      id="contact"
-      className="mx-auto max-w-[1280px] scroll-mt-[60px] px-[5vw] py-[56px]"
-    >
-      <SectionHeading num="05" title="Contact" />
+    <section id="contact" className="mx-auto max-w-[1280px] scroll-mt-[60px] px-[5vw] py-[56px]">
+      <SectionHeading title="Contact" />
 
       <Fade
         as="h2"
         variant="wipe"
-        className="text-[clamp(2.8rem,9vw,6.4rem)] font-medium leading-[0.92] tracking-[-0.035em] text-ink"
+        className="text-ink text-[clamp(2.8rem,9vw,6.4rem)] leading-[0.92] font-medium tracking-[-0.035em]"
       >
         Let&rsquo;s build
         <br />
         something
         <span
-          className="ml-[0.12em] inline-block size-[0.16em] bg-acid align-baseline"
+          className="bg-acid ml-[0.12em] inline-block size-[0.16em] align-baseline"
           aria-hidden="true"
         />
       </Fade>
@@ -28,23 +25,23 @@ export function ContactSection() {
       <Fade
         as="p"
         delay={140}
-        className="mt-[26px] max-w-[40ch] border-t border-line pt-[22px] text-[1.1rem] text-grey"
+        className="border-line text-grey mt-[26px] max-w-[40ch] border-t pt-[22px] text-[1.1rem]"
       >
-        Always happy to talk frontend craft, AI, or whatever you&rsquo;re working on. The
-        inbox is open.
+        I plan to keep building where platforms and AI agents meet. If you&rsquo;re working on
+        something like that, say hello.
       </Fade>
 
       <Fade delay={210} className="mt-[26px]">
         <a
           href={`mailto:${SITE.email}`}
-          className="inline-block border-b-[3px] border-acid pb-1 text-[clamp(1.4rem,4.5vw,2.6rem)] font-medium tracking-[-0.02em] text-ink no-underline transition-colors hover:text-acid"
+          className="border-acid text-ink hover:text-acid inline-block border-b-[3px] pb-1 text-[clamp(1.4rem,4.5vw,2.6rem)] font-medium tracking-[-0.02em] no-underline transition-colors"
         >
           {SITE.email}
         </a>
-        <span className="mx-3.5 align-[12px] font-mono text-[0.82rem] text-mute">or</span>
+        <span className="text-mute mx-3.5 align-[12px] font-mono text-[0.82rem]">or</span>
         <a
           href={`mailto:${SITE.emailAlt}`}
-          className="inline-block border-b border-line pb-[3px] align-[8px] font-mono text-[clamp(0.95rem,2vw,1.15rem)] font-medium text-grey no-underline transition-[color,border-color] hover:border-acid hover:text-acid"
+          className="border-line text-grey hover:border-acid hover:text-acid inline-block border-b pb-[3px] align-[8px] font-mono text-[clamp(0.95rem,2vw,1.15rem)] font-medium no-underline transition-[color,border-color]"
         >
           {SITE.emailAlt}
         </a>
@@ -55,7 +52,7 @@ export function ContactSection() {
           href={SITE.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium uppercase tracking-[0.02em] text-grey no-underline transition-colors hover:text-acid"
+          className="text-grey hover:text-acid inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium tracking-[0.02em] uppercase no-underline transition-colors"
         >
           <Linkedin size={16} strokeWidth={1.8} aria-hidden="true" /> LinkedIn
         </a>
@@ -63,13 +60,13 @@ export function ContactSection() {
           href={SITE.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium uppercase tracking-[0.02em] text-grey no-underline transition-colors hover:text-acid"
+          className="text-grey hover:text-acid inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium tracking-[0.02em] uppercase no-underline transition-colors"
         >
           <Github size={16} strokeWidth={1.8} aria-hidden="true" /> buildabytes
         </a>
         <a
           href={`mailto:${SITE.email}`}
-          className="inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium uppercase tracking-[0.02em] text-grey no-underline transition-colors hover:text-acid"
+          className="text-grey hover:text-acid inline-flex items-center gap-2 font-mono text-[0.82rem] font-medium tracking-[0.02em] uppercase no-underline transition-colors"
         >
           <Mail size={16} strokeWidth={1.8} aria-hidden="true" /> Email
         </a>

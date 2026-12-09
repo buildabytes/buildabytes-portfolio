@@ -8,7 +8,7 @@ export function TagList({ tags }: TagListProps) {
       {tags.map((t) => (
         <li
           key={t}
-          className="rounded-sm border border-line bg-surface/40 px-[7px] py-[3px] font-mono text-[0.66rem] text-grey"
+          className="border-line bg-surface/40 text-grey rounded-sm border px-[7px] py-[3px] font-mono text-[0.66rem]"
         >
           {t}
         </li>

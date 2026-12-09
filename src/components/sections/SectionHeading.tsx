@@ -12,11 +12,11 @@ type SectionHeadingProps = Readonly<{
 export function SectionHeading({ num, title }: SectionHeadingProps) {
   return (
     <div className="mb-11 flex items-baseline gap-[18px]">
-      <span aria-hidden="true" className="font-mono text-[0.82rem] font-medium text-acid">
+      <span aria-hidden="true" className="text-acid font-mono text-[0.82rem] font-medium">
         {num}
       </span>
-      <h2 className="text-base font-extrabold uppercase tracking-[0.03em]">{title}</h2>
-      <span aria-hidden="true" className="h-px flex-1 self-center bg-line" />
+      <h2 className="text-base font-extrabold tracking-[0.03em] uppercase">{title}</h2>
+      <span aria-hidden="true" className="bg-line h-px flex-1 self-center" />
     </div>
   );
 }
