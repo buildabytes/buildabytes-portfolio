@@ -40,7 +40,7 @@ describe('HomePage', () => {
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent);
     expect(titles).toEqual([
-      'Copilot',
+      'Copilot Experiences',
       'Agents at work',
       'AI Hub and Designer',
       'Savvas and Pearson',
