@@ -39,9 +39,9 @@ src/
 │   ├── client/                Client islands (small, focused)
 │   ├── layout/                Page-chrome (Nav, Footer, SkipLink)
 │   ├── sections/              One file per page section
-│   └── ui/                    Reusable primitives (Button, TagList, ProjectCard, SectionHeading)
+│   └── ui/                    Reusable primitives (Button, TagList, SectionHeading, StoryFigures)
 ├── config/                    Site identity, navigation
-├── content/                   Experience, projects, skills, stats, metrics
+├── content/                   Story cards, metrics
 ├── lib/                       Pure helpers (cn, format, schema)
 ├── styles/                    globals.css — the design-token cascade
 └── types/                     Shared domain types
@@ -51,32 +51,32 @@ src/
 
 The entire color scheme lives in `src/styles/globals.css`. Change one of these and the change cascades through the whole site:
 
-| Token       | Value      | Meaning                          |
-| ----------- | ---------- | -------------------------------- |
-| `paper`     | `#0a0b0e`  | Page background                  |
-| `surface`   | `#16181b`  | Raised cards, hover lifts        |
-| `ink`       | `#f3f3ef`  | Primary text                     |
-| `acid`     | `#bef264`  | Accent — used sparingly          |
-| `grey`      | `#a5a59e`  | Secondary text                   |
-| `mute`      | `#6b6d72`  | Tertiary text, mono labels       |
-| `line`      | `#26282d`  | Primary section dividers         |
-| `faint`     | `#1f2125`  | Hairlines between table rows     |
+| Token     | Value     | Meaning                      |
+| --------- | --------- | ---------------------------- |
+| `paper`   | `#0a0b0e` | Page background              |
+| `surface` | `#16181b` | Raised cards, hover lifts    |
+| `ink`     | `#f3f3ef` | Primary text                 |
+| `acid`    | `#bef264` | Accent — used sparingly      |
+| `grey`    | `#a5a59e` | Secondary text               |
+| `mute`    | `#6b6d72` | Tertiary text, mono labels   |
+| `line`    | `#26282d` | Primary section dividers     |
+| `faint`   | `#1f2125` | Hairlines between table rows |
 
 ## Scripts
 
-| Script                     | What it does                                |
-| -------------------------- | ------------------------------------------- |
-| `npm run dev`              | Dev server on http://localhost:3000         |
-| `npm run build`            | Production build                            |
-| `npm run start`            | Run the production build locally            |
-| `npm run lint`             | ESLint                                      |
-| `npm run format`           | Prettier write                              |
-| `npm run typecheck`        | `tsc --noEmit`                              |
-| `npm run test`             | Vitest run                                  |
-| `npm run test:e2e`         | Playwright + axe                            |
-| `npm run lhci`             | Lighthouse CI run                           |
-| `npm run metrics:refresh`  | Rewrite `src/content/metrics.ts` from LHCI  |
-| `npm run validate`         | Full local CI: typecheck · lint · format · test |
+| Script                    | What it does                                    |
+| ------------------------- | ----------------------------------------------- |
+| `npm run dev`             | Dev server on http://localhost:3000             |
+| `npm run build`           | Production build                                |
+| `npm run start`           | Run the production build locally                |
+| `npm run lint`            | ESLint                                          |
+| `npm run format`          | Prettier write                                  |
+| `npm run typecheck`       | `tsc --noEmit`                                  |
+| `npm run test`            | Vitest run                                      |
+| `npm run test:e2e`        | Playwright + axe                                |
+| `npm run lhci`            | Lighthouse CI run                               |
+| `npm run metrics:refresh` | Rewrite `src/content/metrics.ts` from LHCI      |
+| `npm run validate`        | Full local CI: typecheck · lint · format · test |
 
 ## Develop
 
@@ -93,11 +93,10 @@ Push to GitHub, then import at [vercel.com/new](https://vercel.com/new). Add the
 
 Everything that shows on the page is data in `src/content/`:
 
-- `experience.ts` — jobs
-- `projects.ts` — projects
-- `skills.ts` — skill groups
-- `stats.ts` — hero stat strip
+- `story.ts` — the short-version cards under the hero
 - `metrics.ts` — colophon numbers
+
+The long story itself is prose in `src/components/sections/StorySection.tsx`, one `Chapter` per section, newest first.
 
 Identity values live in `src/config/site.ts`. Add your résumé as `public/resume.pdf` and the hero button will link to it.
 

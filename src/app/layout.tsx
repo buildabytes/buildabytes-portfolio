@@ -97,26 +97,18 @@ const noFlashScript = `
 })();
 `;
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${archivo.variable} ${plexMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${plexMono.variable}`}>
       <head>
         <script
           // No-flash theme script. Must run before paint.
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: noFlashScript }}
         />
       </head>
       <body>
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         <SkipLink />

@@ -45,30 +45,37 @@ const STACK = [
 export function ColophonSection() {
   return (
     <section className="mx-auto max-w-[1280px] px-[5vw] py-[56px]">
-      <SectionHeading num="06" title="Colophon" />
+      <SectionHeading title="Colophon" />
 
-      <Fade as="p" delay={60} className="mb-[30px] max-w-[54ch] text-[1.12rem] leading-[1.5] text-grey">
-        This site is itself a work sample — built to be fast, accessible, and measurable.
-        The numbers below are public; re-run them yourself.
+      <Fade
+        as="p"
+        delay={60}
+        className="text-grey mb-[30px] max-w-[54ch] text-[1.12rem] leading-[1.5]"
+      >
+        This site is itself a work sample — built to be fast, accessible, and measurable. The
+        numbers below are public; re-run them yourself.
       </Fade>
 
       {/* Score cards */}
-      <Fade delay={100} className="grid grid-cols-1 rounded-sm border border-line bg-surface/30 sm:grid-cols-2 lg:grid-cols-4">
+      <Fade
+        delay={100}
+        className="border-line bg-surface/30 grid grid-cols-1 rounded-sm border sm:grid-cols-2 lg:grid-cols-4"
+      >
         {SCORES.map((s, i) => (
           <div
             key={s.key}
             className={`relative flex flex-wrap items-baseline gap-1.5 p-[22px_18px] ${
-              i < SCORES.length - 1 ? 'border-r border-faint max-sm:border-r-0 max-sm:border-b' : ''
+              i < SCORES.length - 1 ? 'border-faint border-r max-sm:border-r-0 max-sm:border-b' : ''
             }`}
           >
-            <span className="absolute inset-x-[18px] bottom-2 h-px bg-acid/30" aria-hidden="true" />
-            <span className="mb-1.5 basis-full font-mono text-[0.63rem] uppercase tracking-[0.07em] text-acid">
+            <span className="bg-acid/30 absolute inset-x-[18px] bottom-2 h-px" aria-hidden="true" />
+            <span className="text-acid mb-1.5 basis-full font-mono text-[0.63rem] tracking-[0.07em] uppercase">
               {s.key}
             </span>
-            <span className="text-[2.4rem] font-medium leading-none tracking-[-0.03em] text-ink">
+            <span className="text-ink text-[2.4rem] leading-none font-medium tracking-[-0.03em]">
               {s.value}
             </span>
-            <span className="font-mono text-[0.78rem] text-mute">/100</span>
+            <span className="text-mute font-mono text-[0.78rem]">/100</span>
           </div>
         ))}
       </Fade>
@@ -76,41 +83,37 @@ export function ColophonSection() {
       {/* Core Web Vitals strip */}
       <Fade
         delay={140}
-        className="mb-7 mt-[-1px] grid grid-cols-2 border border-line bg-surface/30 sm:grid-cols-3 lg:grid-cols-6"
+        className="border-line bg-surface/30 mt-[-1px] mb-7 grid grid-cols-2 border sm:grid-cols-3 lg:grid-cols-6"
       >
         {VITALS.map((v, i) => (
           <div
             key={v.key}
             className={`flex flex-col gap-1 p-[14px_14px] ${
-              (i + 1) % 6 !== 0 ? 'border-r border-faint' : ''
+              (i + 1) % 6 !== 0 ? 'border-faint border-r' : ''
             }`}
           >
-            <span className="font-mono text-[0.6rem] uppercase tracking-[0.07em] text-mute">
+            <span className="text-mute font-mono text-[0.6rem] tracking-[0.07em] uppercase">
               {v.key}
             </span>
-            <span className="font-mono text-[0.92rem] font-medium text-ink">{v.value}</span>
+            <span className="text-ink font-mono text-[0.92rem] font-medium">{v.value}</span>
           </div>
         ))}
       </Fade>
 
       {/* Stack */}
-      <dl className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="border-line grid grid-cols-1 border-t sm:grid-cols-2 lg:grid-cols-4">
         {STACK.map((c, i) => (
-          <Fade
-            key={c.key}
-            delay={i * 35}
-            className="border-r border-b border-faint p-[18px_16px]"
-          >
-            <dt className="mb-2.5 font-mono text-[0.63rem] uppercase tracking-[0.07em] text-acid">
+          <Fade key={c.key} delay={i * 35} className="border-faint border-r border-b p-[18px_16px]">
+            <dt className="text-acid mb-2.5 font-mono text-[0.63rem] tracking-[0.07em] uppercase">
               {c.key}
             </dt>
-            <dd className="text-[0.92rem] font-medium leading-[1.4] text-ink">
+            <dd className="text-ink text-[0.92rem] leading-[1.4] font-medium">
               {'href' in c && c.href ? (
                 <a
                   href={c.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border-b border-acid pb-0.5 text-ink no-underline transition-colors hover:text-acid"
+                  className="border-acid text-ink hover:text-acid inline-flex items-center gap-1.5 border-b pb-0.5 no-underline transition-colors"
                 >
                   {c.value}
                   <ArrowUpRight size={12} strokeWidth={2.4} aria-hidden="true" />
