@@ -59,14 +59,15 @@ export function StorySection() {
         The whole story
       </h2>
 
-      <Chapter id="copilot-shell" when="2025 – now" title="The Copilot shell">
+      <Chapter id="copilot" when="2025 – now" title="Copilot">
         <p>
           The Microsoft 365 Copilot app is built by many teams. Each one owns a feature, and each
-          feature ships on its own schedule. My work is the part in the middle: the shell that hosts
-          those features, and the rules for how they plug in.
+          feature ships on its own schedule. That setup is called micro-frontends, or MFEs: small,
+          separately built pieces of one app. My work is the part in the middle: the shell that
+          hosts those pieces, and the rules for how they plug in.
         </p>
         <p>
-          I wrote the architecture design for that shell and the contract every feature follows. A
+          I wrote the architecture design for that shell and the contract every MFE follows. A
           feature says up front what it needs, and the shell checks it before anything loads. If
           something doesn&rsquo;t match, it fails safely.
         </p>
@@ -143,7 +144,7 @@ export function StorySection() {
         </p>
         <p>
           At Savvas I led LTI-A design and development across a seven-person team, and what we added
-          cut customer wait time by 95%. I also brought in microfrontends, using Stencil.js, so we
+          cut customer wait time by 95%. I also brought in micro-frontends, using Stencil.js, so we
           could build new things without reworking the old codebase. It was a real lift at first and
           it paid off later. It&rsquo;s the same idea I work on at Microsoft today.
         </p>
