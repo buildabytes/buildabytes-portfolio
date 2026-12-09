@@ -8,4 +8,9 @@ describe('<SectionHeading />', () => {
     expect(screen.getByText('03')).toBeInTheDocument();
     expect(screen.getByText('Selected Projects')).toBeInTheDocument();
   });
+
+  it('renders without a number', () => {
+    render(<SectionHeading title="Contact" />);
+    expect(screen.getByText('Contact')).toBeInTheDocument();
+  });
 });

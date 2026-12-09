@@ -9,7 +9,7 @@ export function ContactSection() {
       id="contact"
       className="mx-auto max-w-[1280px] scroll-mt-[60px] px-[5vw] py-[56px]"
     >
-      <SectionHeading num="05" title="Contact" />
+      <SectionHeading title="Contact" />
 
       <Fade
         as="h2"
@@ -30,8 +30,8 @@ export function ContactSection() {
         delay={140}
         className="mt-[26px] max-w-[40ch] border-t border-line pt-[22px] text-[1.1rem] text-grey"
       >
-        Always happy to talk frontend craft, AI, or whatever you&rsquo;re working on. The
-        inbox is open.
+        I plan to keep building where platforms and AI agents meet. If you&rsquo;re working on
+        something like that, say hello.
       </Fade>
 
       <Fade delay={210} className="mt-[26px]">

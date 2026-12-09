@@ -45,7 +45,7 @@ const STACK = [
 export function ColophonSection() {
   return (
     <section className="mx-auto max-w-[1280px] px-[5vw] py-[56px]">
-      <SectionHeading num="06" title="Colophon" />
+      <SectionHeading title="Colophon" />
 
       <Fade as="p" delay={60} className="mb-[30px] max-w-[54ch] text-[1.12rem] leading-[1.5] text-grey">
         This site is itself a work sample — built to be fast, accessible, and measurable.

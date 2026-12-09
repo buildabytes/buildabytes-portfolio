@@ -3,25 +3,12 @@
  * Runtime arrays in src/content/ use `satisfies` to enforce these.
  */
 
-export type Job = Readonly<{
-  range: string;
-  role: string;
-  company: string;
-  place: string;
-  tags: ReadonlyArray<string>;
-}>;
-
-export type Project = Readonly<{
-  name: string;
-  kind: string;
-  blurb: string;
-  tags: ReadonlyArray<string>;
-  link?: string;
-}>;
-
-export type SkillGroup = Readonly<{
-  group: string;
-  items: ReadonlyArray<string>;
+export type StoryCard = Readonly<{
+  title: string;
+  text: string;
+  /** id of the element the card jumps to */
+  target: string;
+  cta: string;
 }>;
 
 export type Metrics = Readonly<{
@@ -37,14 +24,7 @@ export type Metrics = Readonly<{
   measuredAt: string;
 }>;
 
-export type Fact = Readonly<[key: string, value: string]>;
-
 export type NavItem = Readonly<{
   id: string;
-  label: string;
-}>;
-
-export type Stat = Readonly<{
-  value: string;
   label: string;
 }>;
