@@ -17,7 +17,7 @@ export const SITE = {
   region: 'GA',
   countryCode: 'US',
   description:
-    "The story of Divya Flick, a software engineer in Atlanta: building the shell of the Microsoft 365 Copilot app, teaching AI agents to help, and building her own projects at buildabytes.",
+    'The story of Divya Flick, a software engineer in Atlanta: building the shell of the Microsoft 365 Copilot app, teaching AI agents to help, and building her own projects at buildabytes.',
 } as const;
 
 export type Site = typeof SITE;

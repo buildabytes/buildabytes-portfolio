@@ -20,16 +20,16 @@ export function Nav() {
       className={cn(
         'fixed inset-x-0 top-0 z-30 flex items-center justify-between px-[5vw] transition-[background,padding,border-color,backdrop-filter] duration-300',
         scrolled
-          ? 'border-b border-line bg-paper/85 py-[13px] backdrop-blur-md'
+          ? 'border-line bg-paper/85 border-b py-[13px] backdrop-blur-md'
           : 'border-b border-transparent py-[19px]',
       )}
     >
       <a
         href="#top"
-        className="flex items-center gap-2 text-[0.9rem] font-extrabold uppercase tracking-[-0.01em] text-ink no-underline"
+        className="text-ink flex items-center gap-2 text-[0.9rem] font-extrabold tracking-[-0.01em] uppercase no-underline"
       >
         {SITE.name}
-        <span className="inline-block size-2 bg-acid" aria-hidden="true" />
+        <span className="bg-acid inline-block size-2" aria-hidden="true" />
       </a>
 
       <nav className="hidden gap-[30px] md:flex" aria-label="Primary">
@@ -41,7 +41,7 @@ export function Nav() {
               href={`#${item.id}`}
               aria-current={isActive ? 'true' : undefined}
               className={cn(
-                'flex items-baseline gap-1.5 text-[0.8rem] font-semibold uppercase tracking-[0.01em] no-underline transition-colors duration-200',
+                'flex items-baseline gap-1.5 text-[0.8rem] font-semibold tracking-[0.01em] uppercase no-underline transition-colors duration-200',
                 isActive ? 'text-acid' : 'text-ink hover:text-acid',
               )}
             >
@@ -66,7 +66,7 @@ export function Nav() {
           aria-label="GitHub profile"
           target="_blank"
           rel="noreferrer"
-          className="text-ink leading-none transition-colors hover:text-acid"
+          className="text-ink hover:text-acid leading-none transition-colors"
         >
           <Github size={17} strokeWidth={1.7} aria-hidden="true" />
         </a>
@@ -75,7 +75,7 @@ export function Nav() {
           aria-label="LinkedIn profile"
           target="_blank"
           rel="noreferrer"
-          className="text-ink leading-none transition-colors hover:text-acid"
+          className="text-ink hover:text-acid leading-none transition-colors"
         >
           <Linkedin size={17} strokeWidth={1.7} aria-hidden="true" />
         </a>

@@ -51,32 +51,32 @@ src/
 
 The entire color scheme lives in `src/styles/globals.css`. Change one of these and the change cascades through the whole site:
 
-| Token       | Value      | Meaning                          |
-| ----------- | ---------- | -------------------------------- |
-| `paper`     | `#0a0b0e`  | Page background                  |
-| `surface`   | `#16181b`  | Raised cards, hover lifts        |
-| `ink`       | `#f3f3ef`  | Primary text                     |
-| `acid`     | `#bef264`  | Accent — used sparingly          |
-| `grey`      | `#a5a59e`  | Secondary text                   |
-| `mute`      | `#6b6d72`  | Tertiary text, mono labels       |
-| `line`      | `#26282d`  | Primary section dividers         |
-| `faint`     | `#1f2125`  | Hairlines between table rows     |
+| Token     | Value     | Meaning                      |
+| --------- | --------- | ---------------------------- |
+| `paper`   | `#0a0b0e` | Page background              |
+| `surface` | `#16181b` | Raised cards, hover lifts    |
+| `ink`     | `#f3f3ef` | Primary text                 |
+| `acid`    | `#bef264` | Accent — used sparingly      |
+| `grey`    | `#a5a59e` | Secondary text               |
+| `mute`    | `#6b6d72` | Tertiary text, mono labels   |
+| `line`    | `#26282d` | Primary section dividers     |
+| `faint`   | `#1f2125` | Hairlines between table rows |
 
 ## Scripts
 
-| Script                     | What it does                                |
-| -------------------------- | ------------------------------------------- |
-| `npm run dev`              | Dev server on http://localhost:3000         |
-| `npm run build`            | Production build                            |
-| `npm run start`            | Run the production build locally            |
-| `npm run lint`             | ESLint                                      |
-| `npm run format`           | Prettier write                              |
-| `npm run typecheck`        | `tsc --noEmit`                              |
-| `npm run test`             | Vitest run                                  |
-| `npm run test:e2e`         | Playwright + axe                            |
-| `npm run lhci`             | Lighthouse CI run                           |
-| `npm run metrics:refresh`  | Rewrite `src/content/metrics.ts` from LHCI  |
-| `npm run validate`         | Full local CI: typecheck · lint · format · test |
+| Script                    | What it does                                    |
+| ------------------------- | ----------------------------------------------- |
+| `npm run dev`             | Dev server on http://localhost:3000             |
+| `npm run build`           | Production build                                |
+| `npm run start`           | Run the production build locally                |
+| `npm run lint`            | ESLint                                          |
+| `npm run format`          | Prettier write                                  |
+| `npm run typecheck`       | `tsc --noEmit`                                  |
+| `npm run test`            | Vitest run                                      |
+| `npm run test:e2e`        | Playwright + axe                                |
+| `npm run lhci`            | Lighthouse CI run                               |
+| `npm run metrics:refresh` | Rewrite `src/content/metrics.ts` from LHCI      |
+| `npm run validate`        | Full local CI: typecheck · lint · format · test |
 
 ## Develop
 
