@@ -8,7 +8,13 @@ test.describe('home page', () => {
     await expect(page).toHaveTitle(/Divya Flick/);
     await expect(page.getByRole('main')).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
-    await expect(page.getByRole('navigation', { name: /primary/i })).toBeVisible();
+    await expect(page.getByRole('banner')).toBeVisible();
+
+    // The section links are hidden below the md breakpoint by design.
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 768) {
+      await expect(page.getByRole('navigation', { name: /primary/i })).toBeVisible();
+    }
   });
 
   test('has no detectable axe accessibility violations', async ({ page }) => {
@@ -29,7 +35,8 @@ test.describe('home page', () => {
     }
   });
 
-  test('skip link is keyboard-reachable from the top of the page', async ({ page }) => {
+  test('skip link is keyboard-reachable from the top of the page', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Touch devices have no Tab key to move focus with.');
     await page.goto('/');
     await page.keyboard.press('Tab');
     const skip = page.getByRole('link', { name: /skip to content/i });
