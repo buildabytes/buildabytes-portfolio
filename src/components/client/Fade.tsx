@@ -46,8 +46,7 @@ export function Fade<E extends ElementType = 'div'>({
     // mount time (most often the hero, but also any section the user
     // navigated to via a hash link).
     const rect = el.getBoundingClientRect();
-    const viewportHeight =
-      window.innerHeight || document.documentElement.clientHeight;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     const isAlreadyVisible = rect.top < viewportHeight && rect.bottom > 0;
 
     if (isAlreadyVisible) {

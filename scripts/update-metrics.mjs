@@ -38,8 +38,8 @@ const inp = audit('interaction-to-next-paint')?.displayValue ?? '< 50ms';
 
 const totalBytes = audit('total-byte-weight')?.numericValue ?? 0;
 const jsBytes =
-  audit('network-requests')?.details?.items
-    ?.filter((i) => i.resourceType === 'Script')
+  audit('network-requests')
+    ?.details?.items?.filter((i) => i.resourceType === 'Script')
     ?.reduce((sum, i) => sum + (i.transferSize ?? 0), 0) ?? 0;
 
 const metrics = {
