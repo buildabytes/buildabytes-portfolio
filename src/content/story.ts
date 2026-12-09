@@ -6,9 +6,9 @@ import type { StoryCard } from '@/types/content';
  */
 export const STORY_CARDS = [
   {
-    title: 'The Copilot shell',
-    text: "At Microsoft I build the shared shell of the Microsoft 365 Copilot app. It lets separate teams ship their own features without breaking each other's.",
-    target: 'copilot-shell',
+    title: 'Copilot',
+    text: "At Microsoft I build the shared shell of the Microsoft 365 Copilot app, a micro-frontend (MFE) platform. It lets separate teams ship their own features without breaking each other's.",
+    target: 'copilot',
     cta: 'Read more',
   },
   {
