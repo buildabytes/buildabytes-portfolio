@@ -24,7 +24,7 @@ test.describe('home page', () => {
   test('section anchors are reachable via the in-page links', async ({ page }) => {
     await page.goto('/');
 
-    for (const id of ['about', 'experience', 'projects', 'contact']) {
+    for (const id of ['story', 'projects', 'contact']) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
   });

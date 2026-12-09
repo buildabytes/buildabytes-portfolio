@@ -39,9 +39,9 @@ src/
 │   ├── client/                Client islands (small, focused)
 │   ├── layout/                Page-chrome (Nav, Footer, SkipLink)
 │   ├── sections/              One file per page section
-│   └── ui/                    Reusable primitives (Button, TagList, ProjectCard, SectionHeading)
+│   └── ui/                    Reusable primitives (Button, TagList, SectionHeading, StoryFigures)
 ├── config/                    Site identity, navigation
-├── content/                   Experience, projects, skills, stats, metrics
+├── content/                   Story cards, metrics
 ├── lib/                       Pure helpers (cn, format, schema)
 ├── styles/                    globals.css — the design-token cascade
 └── types/                     Shared domain types
@@ -93,11 +93,10 @@ Push to GitHub, then import at [vercel.com/new](https://vercel.com/new). Add the
 
 Everything that shows on the page is data in `src/content/`:
 
-- `experience.ts` — jobs
-- `projects.ts` — projects
-- `skills.ts` — skill groups
-- `stats.ts` — hero stat strip
+- `story.ts` — the short-version cards under the hero
 - `metrics.ts` — colophon numbers
+
+The long story itself is prose in `src/components/sections/StorySection.tsx`, one `Chapter` per section, newest first.
 
 Identity values live in `src/config/site.ts`. Add your résumé as `public/resume.pdf` and the hero button will link to it.
 

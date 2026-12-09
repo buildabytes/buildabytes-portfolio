@@ -13,7 +13,7 @@ const SECTION_IDS = NAV.map((n) => n.id);
 
 export function Nav() {
   const scrolled = useScrolled(12);
-  const active = useScrollSpy(SECTION_IDS, 'about');
+  const active = useScrollSpy(SECTION_IDS, 'story');
 
   return (
     <header
