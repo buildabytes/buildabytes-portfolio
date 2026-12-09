@@ -19,7 +19,7 @@ export function SharedHostFigure() {
     <Figure caption="Three features now share one foundation, instead of each one building its own hosting and teardown.">
       <div className="bg-surface flex flex-col gap-4 p-5">
         <span className="text-mute font-mono text-[0.72rem] tracking-[0.06em] uppercase">
-          Copilot app shell · one shared host
+          Copilot app shell · one shared host for every MFE
         </span>
         <ul className="grid gap-3 sm:grid-cols-3">
           {HOSTED.map((name) => (
