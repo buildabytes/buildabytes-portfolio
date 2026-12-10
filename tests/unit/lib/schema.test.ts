@@ -14,7 +14,17 @@ describe('buildPersonSchema', () => {
     expect(schema.name).toBe(SITE.name);
     expect(schema.url).toBe(SITE.url);
     expect(schema.email).toBe(SITE.email);
-    expect(schema.jobTitle).toBe(SITE.role);
+    expect(schema.jobTitle).toBe(SITE.jobTitle);
+  });
+
+  it('links the earlier name to the same person', () => {
+    expect(schema.alternateName).toBe(SITE.alternateName);
+  });
+
+  it('describes the person with a photo, a summary and topics', () => {
+    expect(schema.image).toBe(`${SITE.url}${SITE.image}`);
+    expect(schema.description).toBe(SITE.tagline);
+    expect(schema.knowsAbout).toEqual([...SITE.knowsAbout]);
   });
 
   it('includes both social profiles in sameAs', () => {
