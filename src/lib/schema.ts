@@ -8,8 +8,11 @@ export function buildPersonSchema(site: Site): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
-    jobTitle: site.role,
+    alternateName: site.alternateName,
+    description: site.tagline,
+    jobTitle: site.jobTitle,
     url: site.url,
+    image: new URL(site.image, site.url).toString(),
     email: site.email,
     worksFor: { '@type': 'Organization', name: 'Microsoft' },
     alumniOf: {
@@ -22,6 +25,7 @@ export function buildPersonSchema(site: Site): Record<string, unknown> {
       addressRegion: site.region,
       addressCountry: site.countryCode,
     },
+    knowsAbout: [...site.knowsAbout],
     knowsLanguage: ['English', 'Hindi', 'Marathi', 'Malayalam'],
     sameAs: [site.github, site.linkedin],
   };
