@@ -65,25 +65,25 @@ test.describe('home page opening', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
   });
 
-  test('stays pinned while scrolling, then gives way to the rest of the page', async ({ page }) => {
+  test('plays by itself and adds no extra scrolling', async ({ page }) => {
     await page.goto('/');
-    const heading = page.getByRole('heading', { level: 1 });
+    const viewport = page.viewportSize();
+    const intro = page.getByRole('region', { name: 'Introduction' });
 
-    await page.evaluate(() => window.scrollBy(0, 400));
-    await expect(heading).toBeInViewport();
+    const height = await intro.evaluate((el) => el.getBoundingClientRect().height);
+    expect(height).toBeLessThanOrEqual((viewport?.height ?? 0) + 1);
+    await expect(intro).toHaveCSS('position', 'relative');
 
-    await page.getByRole('link', { name: /read my story/i }).scrollIntoViewIfNeeded();
+    // one screen of scrolling is enough to reach the content below it
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight));
     await expect(page.getByRole('link', { name: /read my story/i })).toBeInViewport();
   });
 
-  test('is a still picture with no extra scrolling when motion is reduced', async ({ page }) => {
+  test('is a still picture when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const viewport = page.viewportSize();
-    const introHeight = await page
-      .getByRole('region', { name: 'Introduction' })
-      .evaluate((el) => el.parentElement?.getBoundingClientRect().height ?? 0);
-    expect(introHeight).toBeLessThanOrEqual((viewport?.height ?? 0) + 1);
+    await expect(page.getByRole('img', { name: /atlanta skyline/i })).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
   });
 });
 
