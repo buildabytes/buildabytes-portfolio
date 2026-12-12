@@ -1,7 +1,7 @@
 import type { NavItem } from '@/types/content';
 
 export const NAV: ReadonlyArray<NavItem> = [
-  { id: 'story', label: 'Story' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { href: '/story', label: 'Story' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/contact', label: 'Contact' },
 ] as const;

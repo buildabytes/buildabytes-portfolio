@@ -6,9 +6,23 @@
 export type StoryCard = Readonly<{
   title: string;
   text: string;
-  /** id of the element the card jumps to */
-  target: string;
+  /** Where the card goes: an anchor on the story page or another route */
+  href: string;
   cta: string;
+}>;
+
+export type Project = Readonly<{
+  /** Anchor id on the projects page */
+  id: string;
+  /** Where it was built and when, e.g. "Microsoft · 2025 – now" */
+  meta: string;
+  title: string;
+  /** One sentence */
+  text: string;
+  href: string;
+  cta: string;
+  /** True when href leaves the site */
+  external: boolean;
 }>;
 
 export type Metrics = Readonly<{
@@ -25,6 +39,7 @@ export type Metrics = Readonly<{
 }>;
 
 export type NavItem = Readonly<{
-  id: string;
+  /** Route path, e.g. "/story" */
+  href: string;
   label: string;
 }>;

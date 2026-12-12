@@ -3,6 +3,7 @@ import {
   ReviewGapsFigure,
   SharedHostFigure,
 } from '@/components/ui/StoryFigures';
+import { ArrowLink } from '@/components/ui/ArrowLink';
 import { SITE } from '@/config/site';
 import type { ReactNode } from 'react';
 
@@ -31,19 +32,6 @@ function Chapter({ id, when, title, children }: ChapterProps) {
   );
 }
 
-function TextLink({ href, children }: Readonly<{ href: string; children: ReactNode }>) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="border-acid text-ink hover:text-acid border-b-2 no-underline transition-colors"
-    >
-      {children}
-    </a>
-  );
-}
-
 /**
  * The whole story, newest first. Plain first-person prose, one idea
  * per chapter. Keep résumé bullets on the résumé.
@@ -51,9 +39,8 @@ function TextLink({ href, children }: Readonly<{ href: string; children: ReactNo
 export function StorySection() {
   return (
     <section
-      id="story"
       aria-labelledby="story-heading"
-      className="mx-auto max-w-[1280px] scroll-mt-[60px] px-[5vw] pt-[24px] pb-[56px]"
+      className="mx-auto max-w-[1280px] px-[5vw] pt-[24px] pb-[56px]"
     >
       <h2 id="story-heading" className="mb-6 text-base font-extrabold tracking-[0.03em] uppercase">
         The whole story
@@ -177,23 +164,16 @@ export function StorySection() {
         </p>
       </Chapter>
 
-      <Chapter id="projects" when="On my own time" title="buildabytes">
+      <Chapter id="buildabytes" when="On my own time" title="buildabytes">
         <p>
           buildabytes is where I build for myself. The name is a nod to Build-A-Bear: instead of
           stuffing plush toys, I build software byte by byte.
         </p>
         <p>
-          A few recent projects. A{' '}
-          <TextLink href={`${SITE.github}/job-hunt-assistant`}>job hunt assistant</TextLink>, where
-          a small crew of agents pulls federal job postings, ranks them against a résumé and drafts
-          the application. A{' '}
-          <TextLink href={`${SITE.github}/travel-planner`}>travel planner</TextLink>, where
-          specialist agents handle flights, hotels, attractions and weather and a planner puts the
-          trip together. And this website!
+          A few recent ones: a job hunt assistant run by a small crew of agents, a travel planner
+          where specialist agents each handle one part of the trip, and this website.
         </p>
-        <p>
-          There&rsquo;s more on <TextLink href={SITE.github}>GitHub</TextLink>.
-        </p>
+        <ArrowLink href="/projects">See the projects</ArrowLink>
       </Chapter>
 
       <Chapter id="home" when={SITE.location} title="Home">
