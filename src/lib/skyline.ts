@@ -149,14 +149,6 @@ export function blockState(
   };
 }
 
-/**
- * Combines the short build that plays on load with the visitor's scroll.
- * The page arrives with the city partly built; scrolling finishes it.
- */
-export function sceneProgress(intro: number, scroll: number): number {
-  return clamp01(0.35 * clamp01(intro) + 0.65 * clamp01(scroll));
-}
-
 export type SceneLayout = Readonly<{
   /** Size of one block in pixels */
   unit: number;

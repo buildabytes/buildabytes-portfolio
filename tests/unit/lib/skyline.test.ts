@@ -11,7 +11,6 @@ import {
   phases,
   scatter,
   sceneLayout,
-  sceneProgress,
 } from '@/lib/skyline';
 
 describe('buildBlocks', () => {
@@ -92,13 +91,6 @@ describe('progress helpers', () => {
     expect(blockState(0, 100, 0.2)).toEqual({ landed: 1, opacity: 1 });
     expect(blockState(99, 100, 0.2)).toEqual({ landed: 0, opacity: 0 });
     expect(blockState(99, 100, 0.6)).toEqual({ landed: 1, opacity: 1 });
-  });
-
-  it('starts the scene partly built and lets scrolling finish it', () => {
-    expect(sceneProgress(0, 0)).toBe(0);
-    expect(sceneProgress(1, 0)).toBeCloseTo(0.35);
-    expect(sceneProgress(1, 1)).toBe(1);
-    expect(sceneProgress(5, 5)).toBe(1);
   });
 });
 
