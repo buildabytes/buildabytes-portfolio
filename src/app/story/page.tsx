@@ -20,12 +20,12 @@ export default function StoryPage() {
         intro="The short version first. Each part has a longer telling below, newest first."
         aside={
           <Image
-            src="/images/divya-flick.jpg"
-            alt="Divya Flick smiling outdoors in front of pink azaleas"
-            width={960}
-            height={1200}
+            src="/images/divya-flick-overlook.jpg"
+            alt="Divya Flick at a stone overlook, with trees and city towers behind her"
+            width={492}
+            height={615}
             sizes="(min-width: 768px) 240px, 112px"
-            className="border-line size-28 rounded-md border object-cover object-[50%_22%] md:h-[300px] md:w-[240px]"
+            className="border-line size-28 rounded-md border object-cover object-[50%_30%] md:h-[300px] md:w-[240px]"
           />
         }
       />

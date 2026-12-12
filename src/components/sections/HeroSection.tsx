@@ -13,9 +13,9 @@ export function HeroSection() {
         <Fade delay={120} className="md:order-last">
           <Image
             src="/images/divya-flick-overlook.jpg"
-            alt="Divya Flick at a stone overlook above a tree-lined avenue and a city skyline"
-            width={695}
-            height={869}
+            alt="Divya Flick at a stone overlook, with trees and city towers behind her"
+            width={492}
+            height={615}
             priority
             sizes="(min-width: 768px) 320px, 176px"
             className="border-line aspect-[4/5] w-44 rounded-md border object-cover md:w-[320px]"
