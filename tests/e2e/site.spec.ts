@@ -69,7 +69,7 @@ test.describe('home page opening', () => {
     await page.goto('/');
     const heading = page.getByRole('heading', { level: 1 });
 
-    await page.mouse.wheel(0, 400);
+    await page.evaluate(() => window.scrollBy(0, 400));
     await expect(heading).toBeInViewport();
 
     await page.getByRole('link', { name: /read my story/i }).scrollIntoViewIfNeeded();

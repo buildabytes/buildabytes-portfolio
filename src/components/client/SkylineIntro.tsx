@@ -107,7 +107,7 @@ export function SkylineIntro({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <div
       ref={trackRef}
-      className="h-[calc(100svh+700px)] motion-reduce:h-auto md:h-[calc(100svh+900px)]"
+      className="motion-safe:h-[calc(100svh+700px)] motion-safe:md:h-[calc(100svh+900px)]"
     >
       <section
         aria-label="Introduction"
