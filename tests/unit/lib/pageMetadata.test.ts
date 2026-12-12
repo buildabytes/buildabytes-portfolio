@@ -14,4 +14,10 @@ describe('pageMetadata', () => {
     expect(meta.openGraph?.url).toBe('/story');
     expect(meta.twitter?.description).toBe('About the story.');
   });
+
+  it('keeps the site share image on inner pages', () => {
+    const expected = [expect.objectContaining({ url: '/opengraph-image.png', width: 1200 })];
+    expect(meta.openGraph?.images).toEqual(expected);
+    expect(meta.twitter?.images).toEqual(expected);
+  });
 });
