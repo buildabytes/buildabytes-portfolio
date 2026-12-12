@@ -1,6 +1,7 @@
 import { ArrowLink } from '@/components/ui/ArrowLink';
 import { SITE } from '@/config/site';
 import { SELECT_PROJECTS } from '@/content';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -31,14 +32,26 @@ function HomeBlock({ id, title, children }: HomeBlockProps) {
  */
 export function HomeSections() {
   return (
-    <div className="mx-auto max-w-[1280px] px-[5vw] pb-[56px]">
+    <div className="bg-paper relative mx-auto max-w-[1280px] px-[5vw] pb-[56px]">
       <HomeBlock id="story" title="Story">
-        <p>
-          I build the shared pieces that let many teams ship into one app, and lately I teach AI
-          agents to help with that work. On my own time I build projects as buildabytes, and
-          I&rsquo;m learning how to be a mom.
-        </p>
-        <ArrowLink href="/story">Read my story</ArrowLink>
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+          <Image
+            src="/images/divya-flick-overlook.jpg"
+            alt="Divya Flick at a stone overlook, with trees and city towers behind her"
+            width={492}
+            height={615}
+            sizes="176px"
+            className="border-line aspect-[4/5] w-36 shrink-0 rounded-md border object-cover sm:order-last sm:w-44"
+          />
+          <div className="flex flex-col gap-5">
+            <p>
+              I build the shared pieces that let many teams ship into one app, and lately I teach AI
+              agents to help with that work. On my own time I build projects as buildabytes, and
+              I&rsquo;m learning how to be a mom.
+            </p>
+            <ArrowLink href="/story">Read my story</ArrowLink>
+          </div>
+        </div>
       </HomeBlock>
 
       <HomeBlock id="projects" title="Select projects">

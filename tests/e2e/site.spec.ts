@@ -58,6 +58,35 @@ for (const { path, heading } of PAGES) {
   });
 }
 
+test.describe('home page opening', () => {
+  test('shows the skyline picture and the heading on the first screen', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('img', { name: /atlanta skyline/i })).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+  });
+
+  test('stays pinned while scrolling, then gives way to the rest of the page', async ({ page }) => {
+    await page.goto('/');
+    const heading = page.getByRole('heading', { level: 1 });
+
+    await page.mouse.wheel(0, 400);
+    await expect(heading).toBeInViewport();
+
+    await page.getByRole('link', { name: /read my story/i }).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('link', { name: /read my story/i })).toBeInViewport();
+  });
+
+  test('is a still picture with no extra scrolling when motion is reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const viewport = page.viewportSize();
+    const introHeight = await page
+      .getByRole('region', { name: 'Introduction' })
+      .evaluate((el) => el.parentElement?.getBoundingClientRect().height ?? 0);
+    expect(introHeight).toBeLessThanOrEqual((viewport?.height ?? 0) + 1);
+  });
+});
+
 test.describe('navigation', () => {
   test('the primary nav reaches every page and marks the current one', async ({ page }) => {
     await page.goto('/');
