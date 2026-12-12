@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const PAGES = [
@@ -8,6 +8,20 @@ const PAGES = [
   { path: '/contact', heading: 'Say hello' },
   { path: '/colophon', heading: 'How this site is built' },
 ] as const;
+
+/**
+ * Wait until every fade-in element on screen has finished appearing.
+ * Checked mid-fade, half-transparent text reads as a contrast failure.
+ */
+async function fadesSettled(page: Page): Promise<void> {
+  await page.waitForFunction(() =>
+    Array.from(document.querySelectorAll<HTMLElement>('[data-fade]')).every((el) => {
+      const rect = el.getBoundingClientRect();
+      const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+      return !onScreen || (el.dataset.shown === 'true' && getComputedStyle(el).opacity === '1');
+    }),
+  );
+}
 
 for (const { path, heading } of PAGES) {
   test.describe(`page ${path}`, () => {
@@ -23,7 +37,9 @@ for (const { path, heading } of PAGES) {
     });
 
     test('has no detectable axe accessibility violations', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(path);
+      await fadesSettled(page);
 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
