@@ -17,3 +17,6 @@ class MockIntersectionObserver implements IntersectionObserver {
 }
 
 vi.stubGlobal('IntersectionObserver', MockIntersectionObserver);
+
+// jsdom has no canvas. Components that draw should treat this as "nothing to draw on".
+HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;
