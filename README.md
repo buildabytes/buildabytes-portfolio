@@ -93,10 +93,14 @@ Push to GitHub, then import at [vercel.com/new](https://vercel.com/new). Add the
 
 Everything that shows on the page is data in `src/content/`:
 
-- `story.ts` — the short-version cards under the hero
+- `story.ts` — the short-version cards at the top of the story page
 - `metrics.ts` — colophon numbers
 
+- `projects.ts` — the projects page lists and the three named on the home page
+
 The long story itself is prose in `src/components/sections/StorySection.tsx`, one `Chapter` per section, newest first.
+
+Pages live in `src/app/`: `/` (home), `/story`, `/projects`, `/contact` and `/colophon`. Each one wraps its sections in `SiteShell`, and the nav links come from `src/config/nav.ts`.
 
 Identity values live in `src/config/site.ts`. Add your résumé as `public/resume.pdf` and the hero button will link to it.
 
